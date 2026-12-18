@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ang Aking Web Page</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 48px 20px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: white;
+            text-align: center;
+        }
+
+        main {
+            width: min(100%, 560px);
+            padding: 40px 28px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.18);
+            box-shadow: 0 16px 40px rgba(80, 35, 20, 0.2);
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: clamp(2rem, 8vw, 3.2rem);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.35);
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        button {
+            margin-top: 12px;
+            padding: 13px 22px;
+            border: 0;
+            border-radius: 999px;
+            background: white;
+            color: #b94d38;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 160ms ease, box-shadow 160ms ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        button:focus-visible {
+            outline: 3px solid #542c25;
+            outline-offset: 4px;
+        }
+
+        #mga-text {
+            margin-top: 24px;
+            padding: 8px 18px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        #mga-text[hidden] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Bawal Manakit</h1>
+        <p>left of right.</p>
+        <button id="show-button" type="button" aria-expanded="false" aria-controls="mga-text">
+        <a href="SnapTik.Net_7493852709167172871.mp4"> <button></button></a>
+
+        </button>
+       
+    </main>
+    <script>
+        const button = document.querySelector('#show-button');
+        const messages = document.querySelector('#mga-text');
+
+        button.addEventListener('click', () => {
+            const isExpanded = button.getAttribute('aria-expanded') === 'true';
+            button.setAttribute('aria-expanded', String(!isExpanded));
+            button.textContent = isExpanded ? 'miss mo?' : 'miss ka ba?';
+            messages.hidden = isExpanded;
+        });
+    </script>
+</body>
+</html>
